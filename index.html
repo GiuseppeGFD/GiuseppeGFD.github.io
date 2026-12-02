@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,214 +8,398 @@
 <meta property="og:title" content="Giuseppe Farhat · Desarrollador web junior">
 <meta property="og:description" content="Proyectos en PHP, JavaScript y Python. Buscando mi primera oportunidad como desarrollador web junior en Madrid.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#2b4eff">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-bs-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f8fafc; --surface:#ffffff; --text:#0f172a; --muted:#475569;
-    --border:#e2e8f0; --accent:#4f46e5; --accent-2:#0ea5e9; --accent-text:#ffffff;
-    --chip:#eef2ff; --chip-text:#3730a3; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  [data-bs-theme="light"]{
+    --gf-bg:#f7f8fa; --gf-surface:#ffffff; --gf-ink:#101828; --gf-muted:#566074; --gf-line:#e1e5ec;
+    --gf-accent:#2b4eff; --gf-accent-ink:#ffffff; --gf-mark:#ffd23f; --gf-soft:#eaeeff; --gf-soft-2:#fff4c7; --gf-soft-3:#e7f6ee;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0b1020; --surface:#121a30; --text:#e8ecf6; --muted:#a3adc4;
-      --border:#25304d; --accent:#818cf8; --accent-2:#38bdf8; --accent-text:#0b1020;
-      --chip:#1c2547; --chip-text:#c7d2fe; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
-    }
+  [data-bs-theme="dark"]{
+    --gf-bg:#0f1424; --gf-surface:#161c31; --gf-ink:#e9ecf5; --gf-muted:#a2abc0; --gf-line:#262e48;
+    --gf-accent:#8da2ff; --gf-accent-ink:#0f1424; --gf-mark:rgba(255,210,63,.35); --gf-soft:#1b2447; --gf-soft-2:#2a2712; --gf-soft-3:#13291f;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth; scroll-padding-top:76px}
   body{
-    margin:0; background:var(--bg); color:var(--text);
-    font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--gf-bg); color:var(--gf-ink);
+    font-family:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif; font-size:1.0625rem; line-height:1.65;
     -webkit-font-smoothing:antialiased;
   }
-  a{color:var(--accent); text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:960px; margin:0 auto; padding:0 20px}
-  header.nav{
-    position:sticky; top:0; z-index:10; backdrop-filter:blur(10px);
-    background:color-mix(in srgb,var(--bg) 82%,transparent); border-bottom:1px solid var(--border);
-  }
-  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px}
-  .brand{font-weight:700; color:var(--text); letter-spacing:-.01em}
-  .nav ul{display:flex; gap:20px; list-style:none; margin:0; padding:0}
-  .nav ul a{color:var(--muted); font-size:.95rem}
-  .nav ul a:hover{color:var(--text); text-decoration:none}
-  @media (max-width:560px){ .nav ul li:nth-child(n+3){display:none} }
+  h1,h2,h3,.brand-name{font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif; letter-spacing:-.02em}
+  a{color:var(--gf-accent)}
+  :focus-visible{outline:3px solid var(--gf-accent); outline-offset:3px; border-radius:6px}
+  .skip{position:absolute; left:12px; top:-60px; z-index:2000; background:var(--gf-accent); color:var(--gf-accent-ink); padding:8px 14px; border-radius:8px}
+  .skip:focus{top:12px}
+  .muted{color:var(--gf-muted)}
 
-  .hero{padding:84px 0 56px}
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600;
-    padding:6px 12px; border-radius:999px; background:var(--chip); color:var(--chip-text);
-  }
-  .dot{width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 4px rgba(34,197,94,.18)}
-  h1{font-size:clamp(2.1rem,6vw,3.5rem); line-height:1.1; letter-spacing:-.03em; margin:18px 0 14px}
-  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .lead{font-size:1.15rem; color:var(--muted); max-width:640px; margin:0 0 28px}
-  .cta{display:flex; flex-wrap:wrap; gap:12px}
-  .btn{
-    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:10px;
-    font-weight:600; border:1px solid var(--border); background:var(--surface); color:var(--text);
-  }
-  .btn:hover{text-decoration:none; transform:translateY(-1px); box-shadow:var(--shadow)}
-  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-text)}
-  .meta{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:.95rem}
+  /* nav */
+  .site-nav{background:color-mix(in srgb,var(--gf-bg) 86%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--gf-line)}
+  .brand-name{font-weight:700; font-size:1.15rem; color:var(--gf-ink); text-decoration:none}
+  .brand-mark{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:10px; background:var(--gf-accent); color:var(--gf-accent-ink); font-weight:800; font-size:.95rem; margin-right:10px}
+  .site-nav .nav-link{color:var(--gf-muted); font-weight:500}
+  .site-nav .nav-link:hover{color:var(--gf-ink)}
+  .icon-btn{border:1px solid var(--gf-line); background:var(--gf-surface); color:var(--gf-ink); width:40px; height:40px; border-radius:12px; display:inline-grid; place-items:center}
+  .icon-btn:hover{border-color:var(--gf-accent)}
 
-  section{padding:56px 0; border-top:1px solid var(--border)}
-  h2{font-size:1.7rem; letter-spacing:-.02em; margin:0 0 8px}
-  .sub{color:var(--muted); margin:0 0 28px}
-  .about p{max-width:720px; margin:0 0 14px}
+  /* hero */
+  .hero{padding:72px 0 80px}
+  .status{display:inline-flex; align-items:center; gap:10px; padding:7px 14px; border-radius:999px; background:var(--gf-surface); border:1px solid var(--gf-line); font-size:.92rem; font-weight:500}
+  .status i{width:9px; height:9px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+  .hero-name{font-size:clamp(3rem,9vw,6.25rem); line-height:.93; font-weight:700; letter-spacing:-.035em; margin:26px 0 20px}
+  .hero-role{display:inline; font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(1.35rem,3.2vw,1.9rem); font-weight:600; background:linear-gradient(transparent 62%,var(--gf-mark) 62%); padding:0 4px}
+  .hero-lead{max-width:34rem; margin:26px 0 30px; color:var(--gf-muted); font-size:1.15rem}
+  .btn-gf{background:var(--gf-accent); color:var(--gf-accent-ink); border:1px solid var(--gf-accent); font-weight:600; padding:.7rem 1.25rem; border-radius:12px}
+  .btn-gf:hover{background:var(--gf-accent); color:var(--gf-accent-ink); filter:brightness(1.08); transform:translateY(-1px)}
+  .btn-line{background:var(--gf-surface); color:var(--gf-ink); border:1px solid var(--gf-line); font-weight:600; padding:.7rem 1.25rem; border-radius:12px}
+  .btn-line:hover{border-color:var(--gf-accent); color:var(--gf-ink); transform:translateY(-1px)}
+  .btn-gf,.btn-line{transition:transform .15s ease, filter .15s ease, border-color .15s ease}
+  .facts{list-style:none; padding:0; margin:30px 0 0; display:flex; flex-wrap:wrap; gap:10px 28px; color:var(--gf-muted); font-size:.98rem}
+  .facts i{color:var(--gf-accent); margin-right:8px}
 
-  .grid{display:grid; gap:18px}
-  .stack{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-  .card{
-    background:var(--surface); border:1px solid var(--border); border-radius:14px;
-    padding:20px; box-shadow:var(--shadow);
+  /* code window (the one bold element) */
+  .code-win{background:#121a2e; color:#dbe2f5; border-radius:18px; overflow:hidden; box-shadow:0 24px 60px -20px rgba(43,78,255,.45); border:1px solid #26314f}
+  .code-bar{display:flex; align-items:center; gap:8px; padding:12px 16px; background:#0e1526; border-bottom:1px solid #26314f}
+  .code-bar .d{width:11px; height:11px; border-radius:50%}
+  .code-bar .file{margin-left:10px; font:500 .8rem 'JetBrains Mono',monospace; color:#8d99b8}
+  .code-body{margin:0; padding:20px 22px 24px; font:400 .86rem/1.75 'JetBrains Mono',monospace; overflow-x:auto}
+  .code-body .line{display:block; white-space:pre; opacity:0; animation:lineIn .01s forwards; animation-delay:calc(var(--i) * 150ms + 350ms)}
+  .code-body .k{color:#8da2ff} .code-body .s{color:#7ee0a8} .code-body .c{color:#6b7898} .code-body .v{color:#ffd23f} .code-body .f{color:#ff9db5}
+  .caret{display:inline-block; width:8px; height:1.05em; background:#ffd23f; vertical-align:-3px; animation:blink 1s steps(2) infinite; animation-delay:2.4s}
+  @keyframes lineIn{to{opacity:1}}
+  @keyframes blink{50%{opacity:0}}
+
+  /* sections */
+  .block{padding:72px 0; border-top:1px solid var(--gf-line)}
+  .block h2{font-size:clamp(1.9rem,4vw,2.5rem); font-weight:700; margin:0 0 10px}
+  .block .intro{color:var(--gf-muted); max-width:36rem; margin:0 0 40px}
+
+  /* path */
+  .path{list-style:none; margin:0; padding:0; max-width:44rem}
+  .path li{position:relative; padding:0 0 34px 68px}
+  .path li:last-child{padding-bottom:0}
+  .path li::before{content:''; position:absolute; left:23px; top:50px; bottom:0; width:2px; background:var(--gf-line)}
+  .path li:last-child::before{display:none}
+  .path .node{position:absolute; left:0; top:0; width:48px; height:48px; border-radius:14px; display:grid; place-items:center; font-size:1.25rem; background:var(--gf-soft); color:var(--gf-accent)}
+  .path .now .node{background:var(--gf-accent); color:var(--gf-accent-ink)}
+  .path h3{font-size:1.2rem; font-weight:650; margin:0 0 2px}
+  .path p{margin:0; color:var(--gf-muted)}
+
+  /* stack */
+  .tech-group h3{font-size:1rem; font-weight:600; color:var(--gf-muted); margin:0 0 14px; font-family:'Instrument Sans',sans-serif; letter-spacing:0}
+  .tech-list{display:flex; flex-wrap:wrap; gap:10px}
+  .tech{display:inline-flex; align-items:center; gap:10px; padding:9px 14px 9px 12px; border-radius:12px; background:var(--gf-surface); border:1px solid var(--gf-line); font-weight:500; font-size:.97rem; transition:transform .15s ease, border-color .15s ease}
+  .tech:hover{transform:translateY(-2px); border-color:var(--gf-accent)}
+  .tech i{font-size:1.45rem; line-height:1; color:var(--gf-ink)}
+
+  /* projects */
+  .proj{background:var(--gf-surface); border:1px solid var(--gf-line); border-radius:20px; overflow:hidden; height:100%}
+  .proj-art{padding:28px; display:grid; place-items:center; height:100%; min-height:260px}
+  .art-cobalt{background:var(--gf-soft)} .art-yellow{background:var(--gf-soft-2)} .art-green{background:var(--gf-soft-3)}
+  .proj-body{padding:32px}
+  .proj-body h3{font-size:1.55rem; font-weight:700; margin:0 0 8px}
+  .proj-body p{color:var(--gf-muted); margin:0 0 16px}
+  .proj-list{list-style:none; padding:0; margin:0 0 20px}
+  .proj-list li{display:flex; gap:10px; margin-bottom:6px; font-size:.98rem}
+  .proj-list i{color:var(--gf-accent); margin-top:2px}
+  .stack-tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px}
+  .stack-tags span{font-size:.85rem; font-weight:500; padding:3px 11px; border-radius:999px; background:var(--gf-bg); border:1px solid var(--gf-line); color:var(--gf-muted)}
+  .proj.small .proj-art{min-height:210px; height:auto}
+  .proj.small .proj-body{padding:26px 28px 30px}
+  .proj.small .proj-body h3{font-size:1.3rem}
+
+  /* mock browser used as illustration */
+  .mock{width:100%; max-width:360px; background:#fff; border-radius:12px; border:1px solid rgba(16,24,40,.12); box-shadow:0 14px 30px -14px rgba(16,24,40,.35); overflow:hidden; color:#101828}
+  .mock-bar{display:flex; align-items:center; gap:6px; padding:9px 12px; background:#f1f3f7; border-bottom:1px solid #e1e5ec}
+  .mock-bar .d{width:8px; height:8px; border-radius:50%; background:#c9d0dc}
+  .mock-bar .u{margin-left:8px; flex:1; background:#fff; border-radius:6px; font:500 .68rem 'JetBrains Mono',monospace; color:#6b7585; padding:2px 8px}
+  .mock-body{padding:14px}
+  .shop{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .prod .img{height:54px; border-radius:8px; background:linear-gradient(135deg,#dfe6ff,#b9c7ff)}
+  .prod:nth-child(2) .img{background:linear-gradient(135deg,#fff0b8,#ffd966)}
+  .prod:nth-child(3) .img{background:linear-gradient(135deg,#d9f3e4,#a6e0c0)}
+  .prod:nth-child(5) .img{background:linear-gradient(135deg,#ffe0e6,#ffb3c2)}
+  .prod .l{height:6px; border-radius:3px; background:#e1e5ec; margin-top:7px; width:80%}
+  .prod .p{height:6px; border-radius:3px; background:#2b4eff; margin-top:5px; width:34%}
+  .task{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #eef0f4; font-size:.82rem; font-weight:500}
+  .task:last-child{border-bottom:0}
+  .task i{font-size:1rem; color:#2b4eff}
+  .task .t{flex:1}
+  .task.done .t{text-decoration:line-through; color:#8a93a3}
+  .task .pill{font-size:.68rem; font-weight:600; padding:1px 8px; border-radius:999px}
+  .pill.hi{background:#ffe0e0; color:#b42318} .pill.mid{background:#fff1c2; color:#8a5b00} .pill.lo{background:#dcf5e6; color:#157347}
+  .tree{font:500 .78rem/1.9 'JetBrains Mono',monospace; color:#101828}
+  .tree i{color:#2b4eff; margin-right:8px}
+
+  /* contact */
+  .contact-card{background:var(--gf-accent); color:var(--gf-accent-ink); border-radius:24px; padding:56px 40px}
+  .contact-card h2{color:var(--gf-accent-ink)}
+  .contact-card p{max-width:32rem; margin:0 0 28px; opacity:.92}
+  .contact-card .btn-light{font-weight:600; padding:.75rem 1.3rem; border-radius:12px; background:#fff; color:#101828; border:0}
+  .contact-card .btn-ghost{font-weight:600; padding:.75rem 1.3rem; border-radius:12px; background:transparent; color:inherit; border:1px solid color-mix(in srgb,currentColor 45%,transparent)}
+  .contact-card .btn-ghost:hover{border-color:currentColor; color:inherit}
+  footer{padding:32px 0 40px; color:var(--gf-muted); font-size:.92rem}
+
+  @media (max-width:575.98px){ .contact-card{padding:40px 24px} .proj-body{padding:24px} }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .code-body .line{opacity:1; animation:none}
+    .caret{animation:none}
+    .btn-gf,.btn-line,.tech{transition:none}
   }
-  .card h3{margin:0 0 6px; font-size:1.05rem}
-  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
-  .tag{font-size:.8rem; padding:3px 10px; border-radius:999px; background:var(--chip); color:var(--chip-text); font-weight:600}
-  .projects{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-  .project{display:flex; flex-direction:column}
-  .project p{color:var(--muted); margin:0 0 4px; flex:1}
-  .project ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:.93rem}
-  .project .links{margin-top:16px; display:flex; gap:14px; font-weight:600}
-  .learn{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .contact{text-align:center}
-  .contact p{max-width:520px; margin:0 auto 22px; color:var(--muted)}
-  .contact .cta{justify-content:center}
-  footer{border-top:1px solid var(--border); padding:28px 0; color:var(--muted); font-size:.9rem; text-align:center}
 </style>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#inicio">Giuseppe Farhat</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#contacto">Contacto</a></li>
+<nav class="navbar navbar-expand-md sticky-top site-nav" aria-label="Principal">
+  <div class="container">
+    <a class="navbar-brand brand-name d-flex align-items-center" href="#inicio"><span class="brand-mark" aria-hidden="true">GF</span>Giuseppe Farhat</a>
+    <div class="d-flex align-items-center gap-2 order-md-last">
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar a tema oscuro"><i class="bi bi-moon-stars" aria-hidden="true"></i></button>
+      <button class="icon-btn d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><i class="bi bi-list" aria-hidden="true"></i></button>
+    </div>
+    <div class="collapse navbar-collapse justify-content-md-end me-md-3" id="menu">
+      <ul class="navbar-nav gap-md-2 pt-3 pt-md-0">
+        <li class="nav-item"><a class="nav-link" href="#trayectoria">Trayectoria</a></li>
+        <li class="nav-item"><a class="nav-link" href="#stack">Stack</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
       </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="inicio">
-  <div class="wrap">
-    <div class="hero">
-      <span class="eyebrow"><span class="dot"></span> Buscando mi primer empleo</span>
-      <h1>Hola, soy Giuseppe.<br><span>Desarrollador web junior.</span></h1>
-      <p class="lead">Técnico en SMR y en el último año de DAW. Construyo aplicaciones web con código limpio, seguro y bien organizado.</p>
-      <div class="cta">
-        <a class="btn primary" href="#proyectos">Ver proyectos</a>
-        <a class="btn" href="https://www.linkedin.com/in/giuseppe-farhat" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/GiuseppeGFD" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <div class="meta">
-        <span>📍 Madrid, España</span>
-        <span>🗣️ Español · Inglés B1 (Cambridge)</span>
-      </div>
     </div>
   </div>
+</nav>
 
-  <section id="sobre-mi" class="about">
-    <div class="wrap">
-      <h2>Sobre mí</h2>
-      <p class="sub">De sistemas al desarrollo web.</p>
-      <p>Estoy terminando el ciclo de <strong>Desarrollo de Aplicaciones Web</strong> y busco mi primera oportunidad como desarrollador web junior en Madrid.</p>
-      <p>Vengo del mundo de sistemas (SMR), así que me muevo bien con Linux, redes y entornos de despliegue. Me gusta escribir código limpio, pensar en la seguridad desde el principio y dejar los proyectos documentados para que cualquiera pueda ejecutarlos.</p>
+<main id="contenido">
+
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <span class="status"><i aria-hidden="true"></i>Buscando mi primer empleo</span>
+          <h1 class="hero-name">Giuseppe<br>Farhat</h1>
+          <p class="m-0"><span class="hero-role">Desarrollador web junior</span></p>
+          <p class="hero-lead">Termino el ciclo de DAW y busco mi primer puesto como desarrollador web en Madrid. Vengo de sistemas, así que también me muevo con Linux y redes.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-gf" href="#proyectos"><i class="bi bi-grid-1x2 me-2" aria-hidden="true"></i>Ver proyectos</a>
+            <a class="btn btn-line" href="https://www.linkedin.com/in/giuseppe-farhat" target="_blank" rel="noopener"><i class="bi bi-linkedin me-2" aria-hidden="true"></i>LinkedIn</a>
+            <a class="btn btn-line" href="https://github.com/GiuseppeGFD" target="_blank" rel="noopener"><i class="bi bi-github me-2" aria-hidden="true"></i>GitHub</a>
+          </div>
+          <ul class="facts">
+            <li><i class="bi bi-geo-alt" aria-hidden="true"></i>Madrid, España</li>
+            <li><i class="bi bi-translate" aria-hidden="true"></i>Español e inglés B1 (Cambridge)</li>
+          </ul>
+        </div>
+        <div class="col-lg-5">
+          <div class="code-win" role="img" aria-label="Fragmento de código PHP de mi tienda online: guarda un usuario con la contraseña cifrada">
+            <div class="code-bar" aria-hidden="true"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="file">registro.php</span></div>
+            <pre class="code-body" aria-hidden="true"><code><span class="line" style="--i:0"><span class="c">// guardar el usuario con la contraseña cifrada</span></span><span class="line" style="--i:1"><span class="v">$hash</span> = <span class="f">password_hash</span>(<span class="v">$password</span>, <span class="k">PASSWORD_DEFAULT</span>);</span><span class="line" style="--i:2"> </span><span class="line" style="--i:3"><span class="v">$stmt</span> = <span class="v">$pdo</span>-&gt;<span class="f">prepare</span>(</span><span class="line" style="--i:4">  <span class="s">'INSERT INTO usuarios (email, password)</span></span><span class="line" style="--i:5"><span class="s">   VALUES (:email, :password)'</span></span><span class="line" style="--i:6">);</span><span class="line" style="--i:7"><span class="v">$stmt</span>-&gt;<span class="f">execute</span>([</span><span class="line" style="--i:8">  <span class="s">'email'</span>    =&gt; <span class="v">$email</span>,</span><span class="line" style="--i:9">  <span class="s">'password'</span> =&gt; <span class="v">$hash</span>,</span><span class="line" style="--i:10">]);<span class="caret"></span></span></code></pre>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="stack">
-    <div class="wrap">
+  <section class="block" id="trayectoria">
+    <div class="container">
+      <h2>Trayectoria</h2>
+      <p class="intro">De montar y mantener sistemas a construir aplicaciones web.</p>
+      <ol class="path">
+        <li>
+          <span class="node" aria-hidden="true"><i class="bi bi-hdd-network"></i></span>
+          <h3>Técnico en Sistemas Microinformáticos y Redes</h3>
+          <p>Base de sistemas: Linux, redes y entornos de despliegue.</p>
+        </li>
+        <li>
+          <span class="node" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
+          <h3>Desarrollo de Aplicaciones Web, último año</h3>
+          <p>PHP, JavaScript, Python e interfaces, con proyectos publicados en GitHub.</p>
+        </li>
+        <li class="now">
+          <span class="node" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span>
+          <h3>Ahora</h3>
+          <p>Aprendiendo CodeIgniter y RedBeanPHP, JavaScript moderno y seguridad web (CSRF, XSS e inyección SQL).</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="container">
       <h2>Stack</h2>
-      <p class="sub">Las tecnologías con las que trabajo.</p>
-      <div class="grid stack">
-        <div class="card"><h3>Backend</h3><div class="tags"><span class="tag">PHP 8</span><span class="tag">CodeIgniter</span><span class="tag">RedBeanPHP</span><span class="tag">Python</span></div></div>
-        <div class="card"><h3>Frontend</h3><div class="tags"><span class="tag">JavaScript ES6+</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap 5</span></div></div>
-        <div class="card"><h3>Bases de datos</h3><div class="tags"><span class="tag">SQLite</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span></div></div>
-        <div class="card"><h3>Herramientas</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">VS Code</span><span class="tag">XAMPP</span></div></div>
+      <p class="intro">Con lo que trabajo a diario.</p>
+      <div class="row g-4 g-lg-5">
+        <div class="col-md-6 tech-group">
+          <h3>Backend</h3>
+          <div class="tech-list">
+            <span class="tech"><i class="devicon-php-plain colored" aria-hidden="true"></i>PHP 8</span>
+            <span class="tech"><i class="devicon-codeigniter-plain colored" aria-hidden="true"></i>CodeIgniter</span>
+            <span class="tech"><i class="bi bi-database" aria-hidden="true"></i>RedBeanPHP</span>
+            <span class="tech"><i class="devicon-python-plain colored" aria-hidden="true"></i>Python</span>
+          </div>
+        </div>
+        <div class="col-md-6 tech-group">
+          <h3>Frontend</h3>
+          <div class="tech-list">
+            <span class="tech"><i class="devicon-javascript-plain colored" aria-hidden="true"></i>JavaScript</span>
+            <span class="tech"><i class="devicon-html5-plain colored" aria-hidden="true"></i>HTML5</span>
+            <span class="tech"><i class="devicon-css3-plain colored" aria-hidden="true"></i>CSS3</span>
+            <span class="tech"><i class="devicon-bootstrap-plain colored" aria-hidden="true"></i>Bootstrap 5</span>
+          </div>
+        </div>
+        <div class="col-md-6 tech-group">
+          <h3>Bases de datos</h3>
+          <div class="tech-list">
+            <span class="tech"><i class="devicon-sqlite-plain colored" aria-hidden="true"></i>SQLite</span>
+            <span class="tech"><i class="devicon-mysql-plain colored" aria-hidden="true"></i>MySQL</span>
+            <span class="tech"><i class="devicon-postgresql-plain colored" aria-hidden="true"></i>PostgreSQL</span>
+          </div>
+        </div>
+        <div class="col-md-6 tech-group">
+          <h3>Herramientas</h3>
+          <div class="tech-list">
+            <span class="tech"><i class="devicon-git-plain colored" aria-hidden="true"></i>Git</span>
+            <span class="tech"><i class="devicon-github-original" aria-hidden="true"></i>GitHub</span>
+            <span class="tech"><i class="devicon-linux-plain" aria-hidden="true"></i>Linux</span>
+            <span class="tech"><i class="devicon-vscode-plain colored" aria-hidden="true"></i>VS Code</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="proyectos">
-    <div class="wrap">
+  <section class="block" id="proyectos">
+    <div class="container">
       <h2>Proyectos</h2>
-      <p class="sub">Código abierto en GitHub, con instrucciones para ejecutarlo en local.</p>
-      <div class="grid projects">
+      <p class="intro">Todo el código está en GitHub, con instrucciones para ejecutarlo en local.</p>
 
-        <article class="card project">
-          <h3>TechStore · Tienda online</h3>
-          <p>Tienda de tecnología con catálogo, registro y login, carrito y pedidos.</p>
-          <ul>
-            <li>Compra con transacción PDO: pedido y stock, o nada.</li>
-            <li>Contraseñas con hash, protección CSRF y escape contra XSS.</li>
-            <li>Búsqueda, filtros y ordenación con lista blanca.</li>
-          </ul>
-          <div class="tags"><span class="tag">PHP 8</span><span class="tag">PDO</span><span class="tag">SQLite</span><span class="tag">Bootstrap 5</span></div>
-          <div class="links"><a href="https://github.com/GiuseppeGFD/tienda-tech-php" target="_blank" rel="noopener">Ver código →</a></div>
-        </article>
+      <div class="row g-4">
+        <div class="col-12">
+          <article class="proj">
+            <div class="row g-0 align-items-stretch">
+              <div class="col-lg-6">
+                <div class="proj-art art-cobalt" aria-hidden="true">
+                  <div class="mock">
+                    <div class="mock-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">techstore.local</span></div>
+                    <div class="mock-body">
+                      <div class="shop">
+                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="proj-body">
+                  <h3>TechStore</h3>
+                  <p>Tienda online de tecnología con catálogo, registro, carrito y pedidos.</p>
+                  <ul class="proj-list">
+                    <li><i class="bi bi-check2" aria-hidden="true"></i>Compra con transacción PDO: se guarda el pedido y se descuenta el stock, o no se hace nada.</li>
+                    <li><i class="bi bi-check2" aria-hidden="true"></i>Contraseñas con hash, protección CSRF y escape de salida contra XSS.</li>
+                    <li><i class="bi bi-check2" aria-hidden="true"></i>Búsqueda, filtros y ordenación segura con lista blanca.</li>
+                  </ul>
+                  <div class="stack-tags"><span>PHP 8</span><span>PDO</span><span>SQLite</span><span>Bootstrap 5</span></div>
+                  <a class="btn btn-gf" href="https://github.com/GiuseppeGFD/tienda-tech-php" target="_blank" rel="noopener"><i class="bi bi-github me-2" aria-hidden="true"></i>Ver el código</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
 
-        <article class="card project">
-          <h3>TaskFlow · Gestor de tareas</h3>
-          <p>Aplicación CRUD para gestionar tareas con filtros y estadísticas.</p>
-          <ul>
-            <li>Consultas preparadas, sin inyección SQL.</li>
-            <li>Validación en servidor y patrón Post/Redirect/Get.</li>
-            <li>Filtros por estado, prioridad y texto.</li>
-          </ul>
-          <div class="tags"><span class="tag">PHP 8</span><span class="tag">PDO</span><span class="tag">SQLite</span><span class="tag">Bootstrap 5</span></div>
-          <div class="links"><a href="https://github.com/GiuseppeGFD/gestor-tareas-php" target="_blank" rel="noopener">Ver código →</a></div>
-        </article>
+        <div class="col-md-6">
+          <article class="proj small">
+            <div class="proj-art art-yellow" aria-hidden="true">
+              <div class="mock">
+                <div class="mock-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">taskflow.local</span></div>
+                <div class="mock-body">
+                  <div class="task done"><i class="bi bi-check-square-fill"></i><span class="t">Preparar la entrega</span><span class="pill lo">Baja</span></div>
+                  <div class="task"><i class="bi bi-square"></i><span class="t">Revisar la validación</span><span class="pill hi">Alta</span></div>
+                  <div class="task"><i class="bi bi-square"></i><span class="t">Añadir filtros</span><span class="pill mid">Media</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-body">
+              <h3>TaskFlow</h3>
+              <p>Gestor de tareas con filtros por estado, prioridad y texto.</p>
+              <div class="stack-tags"><span>PHP 8</span><span>PDO</span><span>SQLite</span><span>Bootstrap 5</span></div>
+              <a class="btn btn-line" href="https://github.com/GiuseppeGFD/gestor-tareas-php" target="_blank" rel="noopener"><i class="bi bi-github me-2" aria-hidden="true"></i>Ver el código</a>
+            </div>
+          </article>
+        </div>
 
-        <article class="card project">
-          <h3>Workspace de DAW</h3>
-          <p>Prácticas y ejercicios del ciclo, organizados por módulo.</p>
-          <ul>
-            <li>Entorno cliente con JavaScript.</li>
-            <li>Entorno servidor con PHP.</li>
-            <li>Diseño de interfaces y Python.</li>
-          </ul>
-          <div class="tags"><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Python</span></div>
-          <div class="links"><a href="https://github.com/GiuseppeGFD/workspace" target="_blank" rel="noopener">Ver código →</a></div>
-        </article>
-
+        <div class="col-md-6">
+          <article class="proj small">
+            <div class="proj-art art-green" aria-hidden="true">
+              <div class="mock">
+                <div class="mock-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">workspace/</span></div>
+                <div class="mock-body tree">
+                  <div><i class="bi bi-folder2-open"></i>1-Entorno-Cliente-JS</div>
+                  <div><i class="bi bi-folder2-open"></i>2-Entorno-Servidor-PHP</div>
+                  <div><i class="bi bi-folder2-open"></i>3-Diseno-Interfaces</div>
+                  <div><i class="bi bi-folder2-open"></i>4-Python</div>
+                  <div><i class="bi bi-folder2-open"></i>5-Digitalizacion</div>
+                </div>
+              </div>
+            </div>
+            <div class="proj-body">
+              <h3>Workspace de DAW</h3>
+              <p>Prácticas y ejercicios del ciclo, organizados por módulo.</p>
+              <div class="stack-tags"><span>JavaScript</span><span>PHP</span><span>Python</span></div>
+              <a class="btn btn-line" href="https://github.com/GiuseppeGFD/workspace" target="_blank" rel="noopener"><i class="bi bi-github me-2" aria-hidden="true"></i>Ver el código</a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="aprendiendo">
-    <div class="wrap">
-      <h2>Qué estoy aprendiendo</h2>
-      <p class="sub">Lo que estoy reforzando ahora mismo.</p>
-      <div class="grid learn">
-        <div class="card"><h3>Entorno servidor</h3><p style="margin:0;color:var(--muted)">CodeIgniter y RedBeanPHP.</p></div>
-        <div class="card"><h3>JavaScript moderno</h3><p style="margin:0;color:var(--muted)">Programación en el cliente y DOM.</p></div>
-        <div class="card"><h3>Seguridad web</h3><p style="margin:0;color:var(--muted)">CSRF, XSS, inyección SQL y hashing de contraseñas.</p></div>
+  <section class="block" id="contacto">
+    <div class="container">
+      <div class="contact-card">
+        <h2>Hablemos</h2>
+        <p>Si buscas a un desarrollador web junior con ganas de aprender y de aportar, escríbeme por LinkedIn.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-light" href="https://www.linkedin.com/in/giuseppe-farhat" target="_blank" rel="noopener"><i class="bi bi-linkedin me-2" aria-hidden="true"></i>Escríbeme por LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/GiuseppeGFD" target="_blank" rel="noopener"><i class="bi bi-github me-2" aria-hidden="true"></i>Mi GitHub</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="contacto" class="contact">
-    <div class="wrap">
-      <h2>Hablemos</h2>
-      <p>Si buscas a un desarrollador web junior con ganas de aprender y de aportar, escríbeme por LinkedIn.</p>
-      <div class="cta">
-        <a class="btn primary" href="https://www.linkedin.com/in/giuseppe-farhat" target="_blank" rel="noopener">Escríbeme por LinkedIn</a>
-        <a class="btn" href="https://github.com/GiuseppeGFD" target="_blank" rel="noopener">Ver mi GitHub</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Giuseppe Farhat · Hecho a mano con HTML y CSS</div>
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span>© 2026 Giuseppe Farhat</span>
+    <span>Hecho con HTML, CSS y Bootstrap</span>
+  </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement, b=document.getElementById('themeToggle'), i=b.querySelector('i');
+  function paint(t){
+    i.className=t==='dark'?'bi bi-sun':'bi bi-moon-stars';
+    b.setAttribute('aria-label',t==='dark'?'Cambiar a tema claro':'Cambiar a tema oscuro');
+  }
+  paint(root.getAttribute('data-bs-theme'));
+  b.addEventListener('click',function(){
+    var t=root.getAttribute('data-bs-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-bs-theme',t); paint(t);
+    try{localStorage.setItem('theme',t)}catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
