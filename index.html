@@ -196,7 +196,7 @@
           </ul>
         </div>
         <div class="col-lg-5">
-          <div class="code-win" role="img" aria-label="Fragmento de código PHP de mi tienda online: guarda un usuario con la contraseña cifrada">
+          <div class="code-win" role="img" aria-label="Fragmento de código PHP en PHP: guarda un usuario con la contraseña cifrada">
             <div class="code-bar" aria-hidden="true"><span class="d" style="background:#ff5f57"></span><span class="d" style="background:#febc2e"></span><span class="d" style="background:#28c840"></span><span class="file">registro.php</span></div>
             <pre class="code-body" aria-hidden="true"><code><span class="line" style="--i:0"><span class="c">// guardar el usuario con la contraseña cifrada</span></span><span class="line" style="--i:1"><span class="v">$hash</span> = <span class="f">password_hash</span>(<span class="v">$password</span>, <span class="k">PASSWORD_DEFAULT</span>);</span><span class="line" style="--i:2"> </span><span class="line" style="--i:3"><span class="v">$stmt</span> = <span class="v">$pdo</span>-&gt;<span class="f">prepare</span>(</span><span class="line" style="--i:4">  <span class="s">'INSERT INTO usuarios (email, password)</span></span><span class="line" style="--i:5"><span class="s">   VALUES (:email, :password)'</span></span><span class="line" style="--i:6">);</span><span class="line" style="--i:7"><span class="v">$stmt</span>-&gt;<span class="f">execute</span>([</span><span class="line" style="--i:8">  <span class="s">'email'</span>    =&gt; <span class="v">$email</span>,</span><span class="line" style="--i:9">  <span class="s">'password'</span> =&gt; <span class="v">$hash</span>,</span><span class="line" style="--i:10">]);<span class="caret"></span></span></code></pre>
           </div>
@@ -219,6 +219,16 @@
           <span class="node" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
           <h3>Desarrollo de Aplicaciones Web, último año</h3>
           <p>PHP, JavaScript, Python e interfaces, con proyectos publicados en GitHub.</p>
+        </li>
+        <li>
+          <span class="node" aria-hidden="true"><i class="bi bi-building"></i></span>
+          <h3>Ayuntamiento de Coslada · mayo–junio 2025</h3>
+          <p>Pasantías en informática: planos para tener una representación visual, reparación y clonación de unos 20 equipos y soporte.</p>
+        </li>
+        <li>
+          <span class="node" aria-hidden="true"><i class="bi bi-database"></i></span>
+          <h3>Furgo Camper · mayo 2026</h3>
+          <p>Pasantías: introducción y mantenimiento de datos en la base de datos MySQL de la empresa.</p>
         </li>
         <li class="now">
           <span class="node" aria-hidden="true"><i class="bi bi-lightning-charge"></i></span>
@@ -285,31 +295,31 @@
               <div class="col-lg-6">
                 <div class="proj-art art-cobalt" aria-hidden="true">
                   <div class="mock">
-                    <div class="mock-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">techstore.local</span></div>
+                    <div class="mock-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="u">giuseppefarhat.wordpress.com</span></div>
                     <div class="mock-body">
+                      <div style="font:700 1.05rem 'Bricolage Grotesque',sans-serif;margin-bottom:6px">Giuseppe Farhat</div>
+                      <div style="height:7px;border-radius:4px;background:#2b4eff;width:42%;margin-bottom:12px"></div>
                       <div class="shop">
-                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
-                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
-                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
-                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
-                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
-                        <div class="prod"><div class="img"></div><div class="l"></div><div class="p"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div></div>
+                        <div class="prod"><div class="img"></div><div class="l"></div></div>
                       </div>
+                      <div style="display:flex;gap:6px;margin-top:12px;font:600 .66rem 'Instrument Sans',sans-serif"><span class="pill lo">Inicio</span><span class="pill mid">Proyectos</span><span class="pill hi">Contacto</span></div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="col-lg-6">
                 <div class="proj-body">
-                  <h3>TechStore</h3>
-                  <p>Tienda online de tecnología con catálogo, registro, carrito y pedidos.</p>
+                  <h3>Mi web en WordPress</h3>
+                  <p>Sitio web personal publicado en WordPress.com, con diseño propio y navegación completa.</p>
                   <ul class="proj-list">
-                    <li><i class="bi bi-check2" aria-hidden="true"></i>Compra con transacción PDO: se guarda el pedido y se descuenta el stock, o no se hace nada.</li>
-                    <li><i class="bi bi-check2" aria-hidden="true"></i>Contraseñas con hash, protección CSRF y escape de salida contra XSS.</li>
-                    <li><i class="bi bi-check2" aria-hidden="true"></i>Búsqueda, filtros y ordenación segura con lista blanca.</li>
+                    <li><i class="bi bi-check2" aria-hidden="true"></i>Tema de bloques personalizado: cabecera, pie y estilos propios.</li>
+                    <li><i class="bi bi-check2" aria-hidden="true"></i>Cuatro páginas: inicio, proyectos, sobre mí y contacto con formulario.</li>
+                    <li><i class="bi bi-check2" aria-hidden="true"></i>La administro y actualizo yo mismo. La desarrollé con apoyo de Claude (IA).</li>
                   </ul>
-                  <div class="stack-tags"><span>PHP 8</span><span>PDO</span><span>SQLite</span><span>Bootstrap 5</span></div>
-                  <a class="btn btn-gf" href="https://github.com/GiuseppeGFD/tienda-tech-php" target="_blank" rel="noopener"><i class="bi bi-github me-2" aria-hidden="true"></i>Ver el código</a>
+                  <div class="stack-tags"><span>WordPress</span><span>Bloques</span><span>HTML</span><span>CSS</span></div>
+                  <a class="btn btn-gf" href="https://giuseppefarhat.wordpress.com" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-2" aria-hidden="true"></i>Visitar la web</a>
                 </div>
               </div>
             </div>
