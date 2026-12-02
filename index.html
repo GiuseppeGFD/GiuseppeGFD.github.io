@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giuseppe Farhat · Desarrollador web junior</title>
+<meta name="description" content="Portfolio de Giuseppe Farhat, desarrollador web junior en Madrid. Técnico en SMR y último año de DAW. PHP, JavaScript, Python y Bootstrap.">
+<meta property="og:title" content="Giuseppe Farhat · Desarrollador web junior">
+<meta property="og:description" content="Proyectos en PHP, JavaScript y Python. Buscando mi primera oportunidad como desarrollador web junior en Madrid.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f172a">
+<style>
+  :root{
+    --bg:#f8fafc; --surface:#ffffff; --text:#0f172a; --muted:#475569;
+    --border:#e2e8f0; --accent:#4f46e5; --accent-2:#0ea5e9; --accent-text:#ffffff;
+    --chip:#eef2ff; --chip-text:#3730a3; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1020; --surface:#121a30; --text:#e8ecf6; --muted:#a3adc4;
+      --border:#25304d; --accent:#818cf8; --accent-2:#38bdf8; --accent-text:#0b1020;
+      --chip:#1c2547; --chip-text:#c7d2fe; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px}
+  header.nav{
+    position:sticky; top:0; z-index:10; backdrop-filter:blur(10px);
+    background:color-mix(in srgb,var(--bg) 82%,transparent); border-bottom:1px solid var(--border);
+  }
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:60px}
+  .brand{font-weight:700; color:var(--text); letter-spacing:-.01em}
+  .nav ul{display:flex; gap:20px; list-style:none; margin:0; padding:0}
+  .nav ul a{color:var(--muted); font-size:.95rem}
+  .nav ul a:hover{color:var(--text); text-decoration:none}
+  @media (max-width:560px){ .nav ul li:nth-child(n+3){display:none} }
+
+  .hero{padding:84px 0 56px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600;
+    padding:6px 12px; border-radius:999px; background:var(--chip); color:var(--chip-text);
+  }
+  .dot{width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+  h1{font-size:clamp(2.1rem,6vw,3.5rem); line-height:1.1; letter-spacing:-.03em; margin:18px 0 14px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{font-size:1.15rem; color:var(--muted); max-width:640px; margin:0 0 28px}
+  .cta{display:flex; flex-wrap:wrap; gap:12px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 20px; border-radius:10px;
+    font-weight:600; border:1px solid var(--border); background:var(--surface); color:var(--text);
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-1px); box-shadow:var(--shadow)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-text)}
+  .meta{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted); font-size:.95rem}
+
+  section{padding:56px 0; border-top:1px solid var(--border)}
+  h2{font-size:1.7rem; letter-spacing:-.02em; margin:0 0 8px}
+  .sub{color:var(--muted); margin:0 0 28px}
+  .about p{max-width:720px; margin:0 0 14px}
+
+  .grid{display:grid; gap:18px}
+  .stack{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:20px; box-shadow:var(--shadow);
+  }
+  .card h3{margin:0 0 6px; font-size:1.05rem}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .tag{font-size:.8rem; padding:3px 10px; border-radius:999px; background:var(--chip); color:var(--chip-text); font-weight:600}
+  .projects{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .project{display:flex; flex-direction:column}
+  .project p{color:var(--muted); margin:0 0 4px; flex:1}
+  .project ul{margin:10px 0 0; padding-left:18px; color:var(--muted); font-size:.93rem}
+  .project .links{margin-top:16px; display:flex; gap:14px; font-weight:600}
+  .learn{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .contact{text-align:center}
+  .contact p{max-width:520px; margin:0 auto 22px; color:var(--muted)}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--border); padding:28px 0; color:var(--muted); font-size:.9rem; text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Giuseppe Farhat</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow"><span class="dot"></span> Buscando mi primer empleo</span>
+      <h1>Hola, soy Giuseppe.<br><span>Desarrollador web junior.</span></h1>
+      <p class="lead">Técnico en SMR y en el último año de DAW. Construyo aplicaciones web con código limpio, seguro y bien organizado.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="https://www.linkedin.com/in/giuseppe-farhat" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/GiuseppeGFD" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="meta">
+        <span>📍 Madrid, España</span>
+        <span>🗣️ Español nativo · Inglés B1 (Cambridge)</span>
+        <span>🇮🇹 Italiano</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="sobre-mi" class="about">
+    <div class="wrap">
+      <h2>Sobre mí</h2>
+      <p class="sub">De sistemas al desarrollo web.</p>
+      <p>Estoy terminando el ciclo de <strong>Desarrollo de Aplicaciones Web</strong> y busco mi primera oportunidad como desarrollador web junior en Madrid.</p>
+      <p>Vengo del mundo de sistemas (SMR), así que me muevo bien con Linux, redes y entornos de despliegue. Me gusta escribir código limpio, pensar en la seguridad desde el principio y dejar los proyectos documentados para que cualquiera pueda ejecutarlos.</p>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <h2>Stack</h2>
+      <p class="sub">Las tecnologías con las que trabajo.</p>
+      <div class="grid stack">
+        <div class="card"><h3>Backend</h3><div class="tags"><span class="tag">PHP 8</span><span class="tag">CodeIgniter</span><span class="tag">RedBeanPHP</span><span class="tag">Python</span></div></div>
+        <div class="card"><h3>Frontend</h3><div class="tags"><span class="tag">JavaScript ES6+</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap 5</span></div></div>
+        <div class="card"><h3>Bases de datos</h3><div class="tags"><span class="tag">SQLite</span><span class="tag">MySQL</span><span class="tag">PostgreSQL</span></div></div>
+        <div class="card"><h3>Herramientas</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">VS Code</span><span class="tag">XAMPP</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <h2>Proyectos</h2>
+      <p class="sub">Código abierto en GitHub, con instrucciones para ejecutarlo en local.</p>
+      <div class="grid projects">
+
+        <article class="card project">
+          <h3>TechStore · Tienda online</h3>
+          <p>Tienda de tecnología con catálogo, registro y login, carrito y pedidos.</p>
+          <ul>
+            <li>Compra con transacción PDO: pedido y stock, o nada.</li>
+            <li>Contraseñas con hash, protección CSRF y escape contra XSS.</li>
+            <li>Búsqueda, filtros y ordenación con lista blanca.</li>
+          </ul>
+          <div class="tags"><span class="tag">PHP 8</span><span class="tag">PDO</span><span class="tag">SQLite</span><span class="tag">Bootstrap 5</span></div>
+          <div class="links"><a href="https://github.com/GiuseppeGFD/tienda-tech-php" target="_blank" rel="noopener">Ver código →</a></div>
+        </article>
+
+        <article class="card project">
+          <h3>TaskFlow · Gestor de tareas</h3>
+          <p>Aplicación CRUD para gestionar tareas con filtros y estadísticas.</p>
+          <ul>
+            <li>Consultas preparadas, sin inyección SQL.</li>
+            <li>Validación en servidor y patrón Post/Redirect/Get.</li>
+            <li>Filtros por estado, prioridad y texto.</li>
+          </ul>
+          <div class="tags"><span class="tag">PHP 8</span><span class="tag">PDO</span><span class="tag">SQLite</span><span class="tag">Bootstrap 5</span></div>
+          <div class="links"><a href="https://github.com/GiuseppeGFD/gestor-tareas-php" target="_blank" rel="noopener">Ver código →</a></div>
+        </article>
+
+        <article class="card project">
+          <h3>Workspace de DAW</h3>
+          <p>Prácticas y ejercicios del ciclo, organizados por módulo.</p>
+          <ul>
+            <li>Entorno cliente con JavaScript.</li>
+            <li>Entorno servidor con PHP.</li>
+            <li>Diseño de interfaces y Python.</li>
+          </ul>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Python</span></div>
+          <div class="links"><a href="https://github.com/GiuseppeGFD/workspace" target="_blank" rel="noopener">Ver código →</a></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="aprendiendo">
+    <div class="wrap">
+      <h2>Qué estoy aprendiendo</h2>
+      <p class="sub">Lo que estoy reforzando ahora mismo.</p>
+      <div class="grid learn">
+        <div class="card"><h3>Entorno servidor</h3><p style="margin:0;color:var(--muted)">CodeIgniter y RedBeanPHP.</p></div>
+        <div class="card"><h3>JavaScript moderno</h3><p style="margin:0;color:var(--muted)">Programación en el cliente y DOM.</p></div>
+        <div class="card"><h3>Seguridad web</h3><p style="margin:0;color:var(--muted)">CSRF, XSS, inyección SQL y hashing de contraseñas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <h2>Hablemos</h2>
+      <p>Si buscas a un desarrollador web junior con ganas de aprender y de aportar, escríbeme por LinkedIn.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/giuseppe-farhat" target="_blank" rel="noopener">Escríbeme por LinkedIn</a>
+        <a class="btn" href="https://github.com/GiuseppeGFD" target="_blank" rel="noopener">Ver mi GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Giuseppe Farhat · Hecho a mano con HTML y CSS</div>
+</footer>
+
+</body>
+</html>
